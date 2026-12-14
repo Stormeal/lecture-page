@@ -490,7 +490,7 @@ test('example with logging', async ({ page }) => {
         },
         {
           type: 'p',
-          text: `A new crew member must be registered, and an existing crew member Ava requires a clearance upgrade due to changing mission requirements.`,
+          text: `A new crew member must be registered, and an existing crew member Ada Lovelace requires a clearance upgrade due to changing mission requirements.`,
         },
         {
           type: 'p',
@@ -508,7 +508,7 @@ test('example with logging', async ({ page }) => {
             items: [
               'Access the Mission Control Crew Roster',
               'Register a new crew member using the Add user console',
-              'Promote Ava from Member to Manager (Optional)',
+              'Promote Ada Lovelace from Member to Manager (Optional)',
               'Inspect a crew dossier using hover-based intel',
               'Capture and store visual evidence of the final roster state',
             ],
@@ -538,7 +538,7 @@ test('example with logging', async ({ page }) => {
                 ],
               },
               {
-                text: 'Locate Ava in the crew roster and update her clearance level (Optional)',
+                text: 'Locate Ada Lovelace in the crew roster and update her clearance level (Optional)',
                 children: [
                   'Change her role from Member to Manager',
                   'Verify the updated role is visible in the roster',
@@ -574,7 +574,7 @@ test('example with logging', async ({ page }) => {
             items: [
               'The Mission Control Crew Roster page is accessed',
               'A new crew member is added and visible in the roster',
-              'Ava’s role is updated to Manager (Optional)',
+              'Ada Lovelace’s role is updated to Manager (Optional)',
               'Crew dossier information appears on hover',
               'A screenshot named exercise_4_mission_evidence is saved in the screenshots folder',
             ],
@@ -599,7 +599,7 @@ test('example with logging', async ({ page }) => {
         {
           type: 'labelValue',
           label: 'TC-403',
-          text: 'Updating Ava’s role changes her clearance level from Member to Manager and affects only her row. (Optional)',
+          text: 'Updating Ada Lovelace’s role changes her clearance level from Member to Manager and affects only her row. (Optional)',
         },
         {
           type: 'labelValue',
@@ -630,7 +630,7 @@ test('example with logging', async ({ page }) => {
           type: 'code',
           language: 'ts',
           filename: 'exercise_4.spec.ts',
-          code: `import { test, expect } from "@playwright/test";
+          code: `import { test, expect, type Locator } from "@playwright/test";
 
 test.afterEach("Close browser", async ({ page }) => {
   page.close();
@@ -649,7 +649,7 @@ test("Exercise 4 - Mission Control Crew Roster", async ({ page }) => {
   const rowByName = (name: string) =>
     rows.filter({ has: page.getByTestId("user-name").filter({ hasText: name }) });
 
-  const infoBtn = (row) => row.getByTestId("user-info");
+  const infoBtn = (row: Locator) => row.getByTestId("user-info");
 
   await test.step("TC1: Navigation", async () => {
     await page.goto(\`\${baseUrl}/test-site/table\`);
@@ -661,7 +661,7 @@ test("Exercise 4 - Mission Control Crew Roster", async ({ page }) => {
     await addUserSubmitBtn.click();
   });
 
-  await test.step("TC3: Locate and update Ava clearance level", async () => {
+  await test.step("TC3: Locate Ada Lovelace and update her clearance level", async () => {
     const row = rowByName("Ada Lovelace");
 
     // Change the role via the <select>

@@ -30,7 +30,7 @@ test(
       await addUserSubmitBtn.click();
     });
 
-    await test.step('TC3: Locate and update Ava clearance level', async () => {
+    await test.step('TC3: Locate Ada Lovelace and update her clearance level', async () => {
       const row = rowByName('Ada Lovelace');
       const role = row.getByTestId('user-role');
 
