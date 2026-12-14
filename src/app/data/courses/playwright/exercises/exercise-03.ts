@@ -473,7 +473,7 @@ await page.getByRole('textbox', { name: 'Search' }).clear();`,
               {
                 text: 'Navigate to the Mission Log system',
 
-                children: ['https://ast.testhuset.dk/test-site/'],
+                children: ['https://stormeal.github.io/lecture-page/test-site/'],
               },
               {
                 text: 'Locate the mission input fields and enter valid data into',

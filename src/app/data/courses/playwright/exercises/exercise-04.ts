@@ -527,7 +527,7 @@ test('example with logging', async ({ page }) => {
             items: [
               {
                 text: 'Navigate to the Mission Control Personnel Console',
-                children: ['https://ast.testhuset.dk/test-site/'],
+                children: ['https://stormeal.github.io/lecture-page/test-site/'],
               },
               {
                 text: 'Register a new crew member using the Add user section',
@@ -770,7 +770,7 @@ test("Exercise 4 - Mission Control Crew Roster", async ({ page }) => {
             items: [
               {
                 text: 'Navigate to the DSB staff assignment console',
-                children: ['https://ast.testhuset.dk/test-site/table'],
+                children: ['https://stormeal.github.io/lecture-page/test-site/table'],
               },
               {
                 text: 'Register a new staff member using the Add user section',
